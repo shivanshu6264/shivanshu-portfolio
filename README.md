@@ -20,7 +20,7 @@ The tests launch the production server on port 3151. Set `CHROMIUM_PATH` to use 
 ## Editing
 
 - Update the project descriptions and architecture steps in `lib/projects.ts`. Artwork is in `components/Artwork.tsx`.
-- The GitHub activity section shows a curated set of public commits. Edit `components/Activity.tsx` to rotate those links.
+- The GitHub activity section fetches recent public events on the server. Next.js revalidates the feed hourly. The section stays hidden when no usable data is available.
 - Edit the introduction, background, education, certificate and skills in `app/page.tsx`.
 - Keep `public/resume.pdf` free of phone numbers, private links and other sensitive information. Only the public PDF belongs in the repository.
 - The canonical URL is defined in `lib/projects.ts`. Update it if the production domain changes.

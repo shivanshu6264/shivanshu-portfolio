@@ -94,7 +94,7 @@ h3 {
 h1 span,
 h2 span,
 .role,
-.mark,
+.mark span,
 article h3 svg {
   color: var(--accent);
 }
@@ -209,6 +209,7 @@ nav a[aria-current]:after {
   background: color-mix(in srgb, var(--panel) 80%, transparent);
 }
 .shortcut {
+  justify-content: center;
   gap: 10px;
   padding: 0 12px;
 }
@@ -217,13 +218,102 @@ kbd {
     500 13px "Inter Variable",
     sans-serif;
 }
-.theme svg + svg,
-[data-theme="light"] .theme svg:first-child,
+
+.mark {
+  color: var(--ink);
+  font: 700 22px/1.2 var(--display);
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+  padding-block: 9px;
+  transition:
+    transform 0.25s ease,
+    color 0.25s ease;
+}
+.mark span {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+@media (hover: hover) {
+  .mark:hover {
+    transform: translateY(-1px);
+  }
+  .mark:hover span {
+    transform: translateX(2px) scale(1.35);
+  }
+}
 .menu {
   display: none;
 }
-[data-theme="light"] .theme svg + svg {
-  display: block;
+.theme svg,
+.theme .disc,
+.theme .rays,
+.theme .cutout {
+  transform-origin: center;
+  transition:
+    transform 520ms ease-in-out,
+    opacity 300ms ease;
+}
+.theme .disc {
+  transform: scale(0.59);
+}
+.theme .cutout {
+  transform: translate(12px, -12px);
+}
+[data-theme="light"] .theme svg {
+  transform: rotate(-12deg);
+}
+[data-theme="light"] .theme .disc,
+[data-theme="light"] .theme .cutout {
+  transform: none;
+}
+[data-theme="light"] .theme .rays {
+  transform: rotate(90deg) scale(0.35);
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root.theme-reveal::view-transition-old(root),
+  :root.theme-reveal::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  :root.theme-reveal::view-transition-new(root) {
+    animation: theme-circle 600ms ease-in-out both;
+  }
+  @keyframes theme-circle {
+    from {
+      clip-path: circle(0px at var(--reveal-origin));
+    }
+    to {
+      clip-path: circle(var(--reveal-radius) at var(--reveal-origin));
+    }
+  }
+  .theme-fade
+    :is(
+      body,
+      header,
+      nav,
+      button,
+      a,
+      p,
+      h1,
+      h2,
+      h3,
+      span,
+      li,
+      strong,
+      footer,
+      .panel,
+      .controls,
+      .social,
+      .status,
+      .tags
+    ) {
+    transition:
+      color 0.35s ease-in-out,
+      background-color 0.35s ease-in-out,
+      border-color 0.35s ease-in-out;
+  }
 }
 .progress {
   height: 2px;
@@ -645,9 +735,14 @@ article h3 {
 .skills p {
   font-size: 15px;
 }
-.bento p + p:last-child,
+.bento article > p + p:last-child,
 .bento .text-link {
   margin-top: 15px;
+}
+.education li + li {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
 }
 .bio,
 .contact {
@@ -685,6 +780,7 @@ article h3 {
   border-top: 1px solid var(--line);
 }
 .updates strong {
+  overflow-wrap: anywhere;
   font-weight: 570;
   color: var(--ink);
 }
@@ -910,8 +1006,8 @@ figcaption {
   .controls {
     gap: 9px;
   }
-  .mark svg {
-    width: 42px;
+  .mark {
+    font-size: clamp(16px, 4.8vw, 21px);
   }
   .stage {
     display: block;
@@ -1053,6 +1149,17 @@ figcaption {
   }
   .case footer {
     gap: 16px;
+  }
+}
+@media (max-width: 420px) {
+  .shortcut {
+    padding: 0;
+  }
+  .shortcut kbd {
+    display: none;
+  }
+  .controls {
+    gap: 5px;
   }
 }
 @media (max-width: 375px) {

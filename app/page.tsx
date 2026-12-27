@@ -13,7 +13,7 @@ import {
   Server,
   Braces,
   BrainCircuit,
-  PanelsTopLeft,
+  Library,
   Wrench,
 } from "lucide-react";
 import { GitIcon, LinkedIcon } from "@/components/Icons";
@@ -24,13 +24,23 @@ import Artwork from "@/components/Artwork";
 import { projects, github, email, linkedin } from "@/lib/projects";
 
 export const metadata = { alternates: { canonical: "/" } };
+// Retry the feed on the next hourly regeneration even if the first fetch failed.
+export const revalidate = 3600;
 const skills = [
-  [Braces, "Languages", "Python, SQL, TypeScript"],
-  [Server, "Backend", "FastAPI, Pydantic, REST APIs"],
-  [BrainCircuit, "AI & retrieval", "Gemini, LangChain, FAISS, RAG"],
-  [PanelsTopLeft, "Frontend", "React, Next.js, Tailwind CSS"],
-  [Database, "Databases", "PostgreSQL, SQLite, MySQL"],
-  [Wrench, "Tools", "Git, GitHub, Docker, Streamlit"],
+  [Braces, "Programming Languages", "Python, SQL"],
+  [
+    BrainCircuit,
+    "Generative AI",
+    "LLMs, Prompt Engineering, RAG, Embeddings, Semantic Search, LLM Evaluation, LLM-as-Judge, Tracing",
+  ],
+  [
+    Library,
+    "AI Frameworks & Libraries",
+    "Google GenAI SDK, LangChain, Scikit-learn, FAISS",
+  ],
+  [Server, "Backend Development", "FastAPI, REST APIs, Pydantic, PDF Parsing"],
+  [Database, "Databases", "PostgreSQL, SQLite"],
+  [Wrench, "Tools", "Git, GitHub, Docker, VS Code"],
 ] as const;
 const social = [
   ["GitHub", github, GitIcon],
@@ -140,31 +150,46 @@ export default function Home() {
               Experience
             </h3>
             <strong>Python Full Stack Development Intern</strong>
-            <p>TAP Academy · Bengaluru</p>
-            <p>July – December 2026</p>
+            <p>TAP Academy · Bengaluru, India</p>
+            <p>July 2026 – December 2026</p>
             <p>
-              I developed REST APIs with FastAPI and built responsive interfaces
-              with React, Next.js and Tailwind CSS.
+              I developed backend features and REST APIs using Python and
+              FastAPI. I built responsive interfaces with React, Next.js and
+              Tailwind CSS and applied full-stack development concepts in
+              hands-on assignments and projects.
             </p>
           </article>
-          <article className="panel">
+          <article className="panel education">
             <h3>
               <GraduationCap />
               Education
             </h3>
-            <strong>
-              B.Tech in Computer Science &amp; Engineering (AI &amp; ML)
-            </strong>
-            <p>Technocrats Institute of Technology &amp; Science, Bhopal</p>
-            <p>2022 – 2026 · CGPA 7.41/10</p>
+            <ul>
+              <li>
+                <strong>
+                  B.Tech in Computer Science and Engineering (AI &amp; ML)
+                </strong>
+                <p>Technocrats Institute of Technology &amp; Science, Bhopal</p>
+                <p>2022 – 2026 · 74.1%</p>
+              </li>
+              <li>
+                <strong>Higher Secondary School (Class XII), MP Board</strong>
+                <p>Government Higher Secondary School, Khatkhari, Rewa</p>
+                <p>2021 – 2022 · 85%</p>
+              </li>
+              <li>
+                <strong>Secondary School (Class X), MP Board</strong>
+                <p>Mahatma Gandhi Higher Secondary School, Patehara, Rewa</p>
+                <p>2019 – 2020 · 70%</p>
+              </li>
+            </ul>
           </article>
           <article className="panel">
             <h3>
               <BadgeCheck />
               Certification
             </h3>
-            <strong>Microsoft Certified: Azure Fundamentals</strong>
-            <p>AZ-900</p>
+            <strong>Microsoft Certified: Azure Fundamentals (AZ-900)</strong>
             <a
               className="text-link"
               href="https://www.credly.com/badges/8fdcb694-e8a1-42c4-9904-7ab31e8ced29"

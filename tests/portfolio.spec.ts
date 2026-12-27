@@ -1,6 +1,13 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Download } from "@playwright/test";
+import { readFile } from "node:fs/promises";
 import AxeBuilder from "@axe-core/playwright";
 import { projects, github, email, linkedin } from "../lib/projects";
+
+async function checkDownload(download: Download) {
+  expect(download.suggestedFilename()).toBe("Shivanshu-Tiwari.pdf");
+  const actual = await readFile(await download.path());
+  expect(actual.equals(await readFile("public/resume.pdf"))).toBe(true);
+}
 
 test.beforeEach(async ({ page }) => {
   page.on("pageerror", (error) => {
@@ -17,6 +24,7 @@ test("sticky navigation, skip link, theme, animation and downloads", async ({
   await expect(page.locator("main")).toBeFocused();
   const theme = page.locator(".theme");
   await theme.click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await page.reload({ waitUntil: "networkidle" });
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await theme.click();
@@ -28,7 +36,7 @@ test("sticky navigation, skip link, theme, animation and downloads", async ({
   await page.getByRole("button", { name: /Play background/ }).click();
   const download = page.waitForEvent("download");
   await page.getByText("Résumé", { exact: true }).click();
-  expect((await download).suggestedFilename()).toBe("Shivanshu-Tiwari.pdf");
+  await checkDownload(await download);
   await page.getByText("View projects", { exact: true }).click();
   await expect(page.locator(".heading").first()).toBeInViewport();
   for (const id of ["about", "skills", "contact", "home", "projects"]) {
@@ -62,7 +70,7 @@ test("keyboard palette filters, dismisses, navigates and downloads", async ({
   await search.fill("resume");
   const download = page.waitForEvent("download");
   await page.keyboard.press("Enter");
-  expect((await download).suggestedFilename()).toBe("Shivanshu-Tiwari.pdf");
+  await checkDownload(await download);
   await page.locator(".shortcut").click();
   await page.keyboard.press("ArrowUp");
   await page.keyboard.press("ArrowUp");
@@ -150,4 +158,82 @@ test("reduced motion, accessible content and contrast in both themes", async ({
       await page.locator(".theme").click();
     }
   }
+});
+
+test("wordmark stays clear of the controls on narrow screens", async ({
+  page,
+}) => {
+  for (const width of [320, 390, 421, 851, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    const mark = page.locator(".mark");
+    await expect(mark).toContainText("Shivanshu Tiwari");
+    const rect = await mark.boundingBox();
+    const next = await page
+      .locator("nav:visible, .controls")
+      .first()
+      .boundingBox();
+    expect(rect!.x + rect!.width).toBeLessThan(next!.x);
+    expect(rect!.height).toBeLessThan(50);
+  }
+});
+
+test("theme uses a circular reveal originating at the button", async ({
+  page,
+}) => {
+  const theme = page.locator(".theme");
+  await page.evaluate(() => {
+    document.addEventListener("animationstart", (e) => {
+      if (e.animationName !== "theme-circle") return;
+      const style = getComputedStyle(
+        document.documentElement,
+        "::view-transition-new(root)",
+      );
+      document.documentElement.dataset.testReveal = [
+        style.animationDuration,
+        style.animationTimingFunction,
+        style.getPropertyValue("--reveal-origin"),
+      ].join("|");
+    });
+  });
+  const rect = await theme.boundingBox();
+  await theme.click();
+  await expect(page.locator("html")).toHaveAttribute(
+    "data-test-reveal",
+    "0.6s|ease-in-out|" +
+      (rect!.x + rect!.width / 2) +
+      "px " +
+      (rect!.y + rect!.height / 2) +
+      "px",
+  );
+  await expect(page.locator("html")).not.toHaveClass(/theme-reveal/);
+  await expect(theme.locator(".rays")).toHaveCSS("opacity", "0");
+  await theme.click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect(theme.locator(".rays")).toHaveCSS("opacity", "1");
+});
+
+test("fallback fades and reduced motion switches immediately", async ({
+  page,
+}) => {
+  await page.evaluate(() =>
+    Object.defineProperty(document, "startViewTransition", {
+      value: undefined,
+    }),
+  );
+  const html = page.locator("html");
+  await page.locator(".theme").click();
+  await expect(html).toHaveClass(/theme-fade/);
+  await expect(page.locator("body")).toHaveCSS(
+    "transition-property",
+    /background-color/,
+  );
+  await expect(html).not.toHaveClass(/theme-fade/);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.locator(".theme").click();
+  await expect(html).toHaveAttribute("data-theme", "dark");
+  await expect(html).not.toHaveClass(/theme-fade|theme-reveal/);
+  await expect(page.locator(".theme .disc")).toHaveCSS(
+    "transition-duration",
+    "0s",
+  );
 });

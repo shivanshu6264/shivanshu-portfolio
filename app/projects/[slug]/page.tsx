@@ -33,7 +33,7 @@ export default async function ProjectPage(props: Props) {
   const next = projects[(projects.indexOf(p) + 1) % projects.length];
   return (
     <article className="wrap case">
-      <Link className="text-link" href="/#projects">
+      <Link prefetch={false} className="text-link" href="/#projects">
         <ArrowLeft size={17} /> All projects
       </Link>
       <div className="overview">
@@ -89,7 +89,7 @@ export default async function ProjectPage(props: Props) {
         ))}
       </ul>
       <footer>
-        <Link className="text-link" href="/#projects">
+        <Link prefetch={false} className="text-link" href="/#projects">
           <ArrowLeft size={16} /> All projects
         </Link>
         <Link className="text-link" href={"/projects/" + next.slug}>

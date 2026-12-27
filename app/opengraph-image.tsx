@@ -34,7 +34,7 @@ export default function Image() {
           />
         ))}
       </svg>
-      <div style={{ fontSize: 38, color: "#57efcf" }}>ST / Portfolio</div>
+      <div style={{ fontSize: 38, color: "#57efcf" }}>Portfolio</div>
       <div style={{ fontSize: 82, letterSpacing: -4, marginTop: 30 }}>
         Shivanshu Tiwari
       </div>

@@ -6,7 +6,7 @@ export default function NotFound() {
       <strong>404</strong>
       <h1>Page not found</h1>
       <p>This address doesn’t match a page in my portfolio.</p>
-      <Link className="btn primary" href="/">
+      <Link prefetch={false} className="btn primary" href="/">
         <ArrowLeft size={18} />
         Back home
       </Link>

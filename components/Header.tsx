@@ -1,19 +1,11 @@
 "use client";
-import {
-  ArrowUpRight,
-  CornerDownLeft,
-  Menu,
-  Moon,
-  Search,
-  Sun,
-  X,
-} from "lucide-react";
+import { ArrowUpRight, CornerDownLeft, Menu, Search, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { motion, useScroll } from "framer-motion";
 import { projects } from "@/lib/projects";
-import { Mark } from "./Icons";
+import ThemeToggle from "./ThemeToggle";
 
 const sections = ["Home", "Projects", "About", "Skills", "Contact"].map(
   (name) => ({ name, href: "/#" + name.toLowerCase() }),
@@ -118,16 +110,18 @@ export default function Header() {
       <header>
         <div className="wrap bar">
           <Link
+            prefetch={false}
             href="/#home"
             className="mark"
             aria-label="Shivanshu Tiwari home"
             onClick={() => setMenu(false)}
           >
-            <Mark />
+            Shivanshu Tiwari<span aria-hidden="true">.</span>
           </Link>
           <nav id="navigation" aria-label="Main" className={menu ? "open" : ""}>
             {sections.map((s) => (
               <Link
+                prefetch={false}
                 key={s.name}
                 href={s.href}
                 onClick={() => setMenu(false)}
@@ -149,22 +143,7 @@ export default function Header() {
               <Search size={16} />
               <kbd>Ctrl K</kbd>
             </button>
-            <button
-              type="button"
-              aria-label="Toggle light and dark theme"
-              className="theme"
-              onClick={() => {
-                const root = document.documentElement;
-                root.dataset.theme =
-                  root.dataset.theme === "light" ? "dark" : "light";
-                try {
-                  localStorage.setItem("theme", root.dataset.theme);
-                } catch {}
-              }}
-            >
-              <Sun size={20} />
-              <Moon size={20} />
-            </button>
+            <ThemeToggle />
             <button
               ref={toggle}
               type="button"
