@@ -134,8 +134,9 @@ export default function Home() {
         <Reveal className="bento">
           <article className="panel bio">
             <p>
-              I’m a computer science graduate in Bengaluru, specialising in AI
-              and machine learning.
+              I graduated from Technocrats Institute of Technology &amp; Science
+              in Bhopal with a B.Tech in Computer Science and Engineering (AI
+              &amp; ML).
             </p>
             <p>
               I like working on the parts of an AI application that people can
