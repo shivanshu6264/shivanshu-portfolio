@@ -222,7 +222,7 @@ export default function Header() {
                 id={"item-" + i}
                 href={c.href}
                 download={
-                  c.href.endsWith(".pdf") ? "Shivanshu-Tiwari.pdf" : undefined
+                  c.href.endsWith(".pdf") ? "ShivanshuAIResumeIMP.pdf" : undefined
                 }
                 onPointerMove={() => setSelected(i)}
                 onClick={() => dialog.current?.close()}

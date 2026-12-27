@@ -4,7 +4,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { projects, github, email, linkedin } from "../lib/projects";
 
 async function checkDownload(download: Download) {
-  expect(download.suggestedFilename()).toBe("Shivanshu-Tiwari.pdf");
+  expect(download.suggestedFilename()).toBe("ShivanshuAIResumeIMP.pdf");
   const actual = await readFile(await download.path());
   expect(actual.equals(await readFile("public/resume.pdf"))).toBe(true);
 }

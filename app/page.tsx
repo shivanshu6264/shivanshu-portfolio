@@ -79,7 +79,7 @@ export default function Home() {
                 <a
                   className="btn"
                   href="/resume.pdf"
-                  download="Shivanshu-Tiwari.pdf"
+                  download="ShivanshuAIResumeIMP.pdf"
                 >
                   <Download size={18} /> Résumé
                 </a>
